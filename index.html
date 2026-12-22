@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Omar Hamed, software and AI engineer</title>
+<meta name="description" content="Omar Hamed builds AI systems and full-stack products in Cairo. Co-owner of Manager Career 27, a 3D football manager game that runs in the browser.">
+<meta property="og:title" content="Omar Hamed, software and AI engineer">
+<meta property="og:description" content="AI systems, full-stack products and a 3D football manager game that runs in the browser.">
+<meta property="og:image" content="https://omarhoss2003.github.io/img/mc-goal.jpg">
+<meta property="og:type" content="website">
+<link rel="icon" href="favicon.svg?v=2" type="image/svg+xml">
+<link rel="apple-touch-icon" href="img/icon-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#work">Skip to work</a>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-in" viewBox="0 0 24 24"><path d="M5.34 7.43a2.06 2.06 0 110-4.13 2.06 2.06 0 010 4.13zM3.56 9h3.56v11.45H3.56zM9.35 9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35z"/></symbol>
+  <symbol id="i-gh" viewBox="0 0 24 24"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></symbol>
+</svg>
+
+<nav class="topbar" aria-label="Main">
+  <a class="me" href="#top">Omar Hamed</a>
+  <a class="page" href="#work">Work</a>
+  <a class="page" href="#experience">Experience</a>
+  <a class="sq in" href="https://www.linkedin.com/in/omar-hamed-b8481b24b" aria-label="LinkedIn" title="LinkedIn"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-in"/></svg></a>
+  <a class="sq gh" href="https://github.com/omarhoss2003" aria-label="GitHub" title="GitHub"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-gh"/></svg></a>
+  <a class="btn" href="#contact">Contact me</a>
+</nav>
+
+<header class="hero" id="top">
+  <video id="goal" muted playsinline preload="metadata" poster="img/goal.jpg" aria-label="A corner in Manager Career 27 ends in a goal in front of a yellow stand">
+    <source src="img/goal-small.mp4" type="video/mp4" media="(max-width: 860px)">
+    <source src="img/goal-large.mp4" type="video/mp4" media="(min-width: 1500px), (min-resolution: 1.4dppx)">
+    <source src="img/goal-medium.mp4" type="video/mp4">
+  </video>
+  <div class="slab">
+    <div class="intro">
+      <h1>I build AI systems, products and a football game.</h1>
+      <p>I'm Omar, a software and AI engineer in Cairo with a data science degree from Cairo University. I co-own Manager Career 27, a 3D football manager that runs in your browser.</p>
+      <p class="acts">
+        <a class="btn" href="https://managercareer.me">Play the game</a>
+        <a class="btn line" href="#work">See my work</a>
+      </p>
+    </div>
+  </div>
+  <div class="cap"><span>Real footage from the game</span><button id="motion" type="button">Pause motion</button></div>
+</header>
+
+<main id="work">
+
+<section class="band squad" id="squad">
+  <div class="split">
+    <div>
+      <h2>Every player is a project. Pick one.</h2>
+      <div class="card">
+        <h3 id="pname">Manager Career 27</h3>
+        <p id="ptext">A 3D football manager game that runs in your browser.</p>
+        <a class="btn" id="plink" href="#manager-career">Go to project</a>
+      </div>
+    </div>
+    <div class="pitch live" id="pitch">
+      <svg viewBox="0 0 560 640" role="group" aria-label="Tactics board. Each player is a project.">
+        <defs>
+          <radialGradient id="w" cx=".35" cy=".28" r=".8"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#c9d6cf"/></radialGradient>
+          <radialGradient id="y" cx=".35" cy=".28" r=".8"><stop offset="0" stop-color="#fff3a0"/><stop offset="1" stop-color="#ffdc1a"/></radialGradient>
+          <clipPath id="c"><path d="M70 20H490L550 620H10Z"/></clipPath>
+        </defs>
+        <path d="M10 620H550L546 636H14Z" fill="#07341f"/>
+        <g clip-path="url(#c)">
+          <path fill="#2f9a57" d="M0 0H560V640H0Z"/>
+          <path fill="#38a862" d="M0 20H560V88H0ZM0 160H560V238H0ZM0 316H560V402H0ZM0 494H560V620H0Z"/>
+        </g>
+        <g fill="none" stroke="#fff" stroke-opacity=".75" stroke-width="3">
+          <path d="M70 20H490L550 620H10ZM42 300H518"/>
+          <ellipse cx="280" cy="300" rx="78" ry="62"/>
+          <path d="M172 20L164 108H396L388 20M138 620L148 508H412L422 620"/>
+          <path d="M232 108Q280 146 328 108M226 508Q280 466 334 508"/>
+        </g>
+        <path id="pass" fill="none" stroke="#ffdc1a" stroke-width="4" stroke-dasharray="3 11" stroke-linecap="round"/>
+        <g id="team"></g>
+        <g id="ball" aria-hidden="true"><ellipse cx="3" cy="11" rx="11" ry="4" fill="#0b4a28" opacity=".55"/><circle r="11" fill="#fff" stroke="#0c1233" stroke-width="2"/><path d="M0-5l5 3.6-1.9 5.8h-6.2L-5-1.400z" fill="#0c1233"/></g>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<section class="band game" id="manager-career">
+  <div class="split top">
+    <h2>Manager Career 27</h2>
+    <div>
+      <p>A free football manager game for phones and computers. You run a club in a fictional European Super League, and every match is simulated in full and shown in 3D. Play alone or in an online league with friends.</p>
+      <p class="role"><b>Co-owner and developer</b>, 2026 to now. TypeScript, Three.js, Node.js.</p>
+    </div>
+  </div>
+  <div class="shots">
+    <figure><img loading="lazy" src="img/mc-squad.jpg" width="1200" height="675" alt="The squad screen with a 4-3-3 formation on a 3D tactics board"><figcaption>The squad screen and its 3D tactics board</figcaption></figure>
+    <figure><img loading="lazy" src="img/mc-transfer.jpg" width="1200" height="675" alt="A player profile with a transfer list panel open"><figcaption>Listing a player for transfer from his profile</figcaption></figure>
+  </div>
+  <div class="figs">
+    <div class="live">
+      <b>2.25 MB to 171 KB</b>
+      <div class="bar" style="--to:.076"><i></i></div>
+      <p>The menu background after I rebuilt how it loads, so the game opens fast on phones.</p>
+    </div>
+    <div class="live">
+      <b>1.32 to 0.05</b>
+      <div class="bar" style="--to:.038"><i></i></div>
+      <p>Mostly hidden pairs of players per crowded frame, after I rewrote how pieces are spaced on small screens.</p>
+    </div>
+    <div class="live">
+      <b>60 files</b>
+      <div class="files" id="files" aria-hidden="true"></div>
+      <p>Touched in one full-game audit covering the match engine, transfer market, server security and 3D memory use.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band interview" id="interview-assistant">
+  <div class="split">
+    <div>
+      <h2>AI Interview Assistant</h2>
+      <p>It listens to a live job interview, transcribes it, reads emotion and tone, and suggests the next question to the interviewer. Afterwards, a team of AI agents writes a scored evaluation report.</p>
+      <p>All the language models run locally, so candidates' data never has to leave the building.</p>
+      <p class="role"><b>NLP engineer in a team of six</b>. Graduation project at Cairo University, 2025, graded A+. Python, FastAPI, CrewAI, Ollama, PyTorch.</p>
+      <a class="code" href="https://github.com/omarhoss2003/ai-interview-assistant">Code on GitHub</a>
+    </div>
+    <div>
+      <ol class="demo live" id="demo">
+        <li><h3>Listen</h3><div class="wave" id="wave" aria-hidden="true"></div></li>
+        <li><h3>Transcribe</h3><p data-type>We cached the results, and the page went from four seconds to under one.</p></li>
+        <li><h3>Suggest a question</h3><p data-type>How did you decide when a cached result was too old to trust?</p></li>
+        <li><h3>Evaluate</h3><dl class="scores"><div style="--v:.8"><dt>Problem solving</dt><dd>8/10</dd></div><div style="--v:.7"><dt>Communication</dt><dd>7/10</dd></div></dl></li>
+      </ol>
+      <p class="note">A scripted example of one answer going through the system.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band othello" id="othello">
+  <div class="split">
+    <div class="boardbox"><div id="board" role="group" aria-label="Othello board. You play black."></div></div>
+    <div>
+      <h2>Othello AI</h2>
+      <p>Go on, play it. You're black, and this game is already under way. Pick a marked square to trap white discs and flip them.</p>
+      <p>The computer plans ahead with Minimax and alpha-beta pruning. This board is a small web version; the full game is in Python with Pygame.</p>
+      <p class="score"><span class="b"><b id="sb">2</b> You</span><span class="w"><b id="sw">2</b> Computer</span></p>
+      <p id="say" aria-live="polite">Your turn.</p>
+      <p class="acts"><button class="btn dark" id="again" type="button">New game</button><a class="code" href="https://github.com/omarhoss2003/othello-ai">Code on GitHub</a></p>
+    </div>
+  </div>
+</section>
+
+<section class="band tenn" id="tennereum">
+  <div class="split">
+    <div>
+      <h2>Tennereum</h2>
+      <p>A business marketplace where companies lend and borrow employees who are between projects. One side stops paying for idle time and the other gets skilled people without hiring. The aim is to cut costs and prevent layoffs.</p>
+      <p class="role"><b>Co-founder and CTO</b>, from June 2025. I designed the architecture and built the whole full-stack application myself.</p>
+    </div>
+    <svg class="live" viewBox="0 0 560 300" role="img" aria-label="An employee walks from a company with idle staff to a company that needs them, and payment goes back">
+      <path d="M0 262H560" stroke="#0c1233" stroke-width="4"/>
+      <path d="M20 60H180V260H20Z" fill="#0c1233"/><path d="M150 60H180V260H150Z" fill="#060a20"/>
+      <path d="M380 24H540V260H380Z" fill="#fff"/><path d="M510 24H540V260H510Z" fill="#dfe3f5"/>
+      <g fill="#ffdc1a"><path d="M36 82h28v28H36zM76 82h28v28H76zM36 126h28v28H36z"/></g>
+      <g fill="#3c4470"><path d="M116 82h24v28h-24zM76 126h28v28H76zM116 126h24v28h-24z"/></g>
+      <g fill="#1531b5"><path d="M396 46h28v28h-28zM436 46h28v28h-28zM476 46h24v28h-24zM396 90h28v28h-28zM436 90h28v28h-28zM396 134h28v28h-28zM476 134h24v28h-24z"/></g>
+      <g fill="#c9d0ef"><path d="M476 90h24v28h-24zM436 134h28v28h-28z"/></g>
+      <path d="M78 196h44v64H78z" fill="#ffdc1a"/><path d="M436 196h44v64h-44z" fill="#0c1233"/>
+      <g class="coin"><circle cx="280" cy="112" r="20" fill="#fff" stroke="#0c1233" stroke-width="4"/><path d="M280 101v22M273 107h11M276 117h11" stroke="#0c1233" stroke-width="3"/></g>
+      <g class="walker"><circle cx="280" cy="198" r="11" fill="#1531b5"/><path d="M264 236q0-24 16-24t16 24z" fill="#1531b5"/><path class="leg a" d="M275 234v24" stroke="#1531b5" stroke-width="8" stroke-linecap="round"/><path class="leg b" d="M285 234v24" stroke="#1531b5" stroke-width="8" stroke-linecap="round"/></g>
+      <text x="280" y="170" text-anchor="middle">Talent goes over</text><text x="280" y="78" text-anchor="middle">Payment comes back</text>
+    </svg>
+  </div>
+</section>
+
+<section class="band more">
+  <h2>More projects</h2>
+  <div class="list">
+    <a id="studyai" href="https://github.com/omarhoss2003/ai_study_buddy"><h3>AI Study Buddy</h3><p>A Flutter app that reads lecture notes and PDFs, makes flashcards with Gemini and schedules reviews with the SM-2 spaced repetition method.</p><span>Code</span></a>
+    <a id="dashboards" href="https://github.com/omarhoss2003/prediction-dashboards"><h3>Prediction dashboards</h3><p>A team project: interactive dashboards and a Flask web app for training models and getting predictions.</p><span>Code</span></a>
+    <a id="sales" href="https://github.com/omarhoss2003/store-sales-analysis"><h3>Store sales analysis</h3><p>Exploratory analysis and predictive models on weekly store sales, to find what drives them.</p><span>Code</span></a>
+    <a id="music" href="https://github.com/omarhoss2003/Music_recommendation_sys"><h3>Music recommender</h3><p>A machine learning notebook that predicts which songs a listener will play again within a month.</p><span>Code</span></a>
+    <a id="pomodoro" href="https://github.com/omarhoss2003/pomodoroplus"><h3>PomodoroPlus</h3><p>A focus timer in Flutter with custom work and break lengths and sound alerts.</p><span>Code</span></a>
+  </div>
+</section>
+</main>
+
+<section class="band exp" id="experience">
+  <h2>Experience and education</h2>
+  <ul>
+    <li><span>2026 to now</span><div><h3>Manager Career 27</h3><p>Co-owner and developer</p></div></li>
+    <li><span>From June 2025</span><div><h3>Tennereum</h3><p>Co-founder and CTO</p></div></li>
+    <li><span>2021 to 2025</span><div><h3>Cairo University</h3><p>Bachelor's in Data Science, Faculty of Computer Science and Artificial Intelligence. The graduation team also took part in Dell Technologies' AI Empower Egypt program.</p></div></li>
+    <li><span>Aug to Sep 2024</span><div><h3>Information Technology Institute</h3><p>Cybersecurity internship: 120 hours on networking, ethical hacking, Palo Alto and Fortinet firewalls</p></div></li>
+    <li><span>Jun to Aug 2023</span><div><h3>Commercial International Bank</h3><p>Business internship: data analysis for financial inclusion and sustainability projects</p></div></li>
+    <li><span>Sep to Oct 2022</span><div><h3>Wadi Group</h3><p>Web development internship: front-end work and a sample app for the company's new website</p></div></li>
+  </ul>
+  <dl>
+    <div><dt>Languages</dt><dd>Python, TypeScript, JavaScript, Java, C/C++, SQL, Dart</dd></div>
+    <div><dt>AI and data</dt><dd>PyTorch, CrewAI, Ollama, NLP, machine learning, data analysis</dd></div>
+    <div><dt>Web and apps</dt><dd>Node.js, FastAPI, Flask, Three.js, Flutter, Firebase</dd></div>
+  </dl>
+</section>
+
+<footer class="band" id="contact">
+  <h2>Have something to build? Write to me.</h2>
+  <div class="ways">
+    <div class="way mail live">
+      <div class="who">
+        <h3>Email me</h3>
+        <a class="addr" href="mailto:omar.hossam2003@gmail.com">omar.hossam2003@gmail.com</a>
+        <p class="acts"><a class="btn dark" href="mailto:omar.hossam2003@gmail.com">Write an email</a><button class="btn line" id="copy" type="button" aria-live="polite">Copy address</button></p>
+      </div>
+      <svg class="env" viewBox="0 0 300 270" aria-hidden="true">
+        <path d="M20 120L150 22L280 120V250H20Z" fill="#d9b400"/>
+        <g class="letter"><path d="M48 34H252V230H48Z" fill="#fff"/><path d="M72 62h84M72 86h156M72 110h156M72 134h110" stroke="#1531b5" stroke-width="8"/><path d="M204 52h28v28h-28z" fill="#1f7a45"/></g>
+        <path d="M20 120L150 206L20 250Z" fill="#1531b5"/><path d="M280 120L150 206L280 250Z" fill="#1129a0"/>
+        <path d="M20 250L138 172Q150 164 162 172L280 250Z" fill="#2745d6"/>
+      </svg>
+    </div>
+    <a class="way in" href="https://www.linkedin.com/in/omar-hamed-b8481b24b"><svg class="logo" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-in"/></svg><div><h3>LinkedIn</h3><p>See my experience or send me a message</p><span class="btn line">Connect</span></div></a>
+    <a class="way gh" href="https://github.com/omarhoss2003"><svg class="logo" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-gh"/></svg><div><h3>GitHub</h3><p>Read the code behind my projects</p><span class="btn line">See my code</span></div></a>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>

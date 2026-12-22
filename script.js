@@ -1,0 +1,250 @@
+const $ = id => document.getElementById(id);
+const root = document.documentElement;
+
+// Small repeated shapes
+$('files').innerHTML = Array.from({ length: 60 }, (_, i) => `<i style="--i:${i}"></i>`).join('');
+$('wave').innerHTML = Array.from({ length: 48 }, (_, i) =>
+  `<i style="--i:${i};--h:${(.2 + .8 * Math.abs(Math.sin(i * .9) * Math.cos(i * .23))).toFixed(2)}"></i>`).join('');
+
+// The pitch: [shirt number, project, section id, x, y, one line about it]
+const team = [
+  [1, 'Music recommender', 'music', 280, 548, 'Predicts which songs a listener will play again within a month.'],
+  [2, 'AI Study Buddy', 'studyai', 140, 462, 'Turns lecture notes and PDFs into flashcards.'],
+  [5, 'PomodoroPlus', 'pomodoro', 280, 424, 'A focus timer with custom work and break lengths.'],
+  [6, 'Othello AI', 'othello', 420, 462, 'A board game opponent that plans ahead. You can play it on this page.'],
+  [8, 'Prediction dashboards', 'dashboards', 132, 326, 'Train a model on your data and get predictions in the browser.'],
+  [11, 'Store sales', 'sales', 436, 326, 'Finds what drives weekly store sales.'],
+  [10, 'Interview Assistant', 'interview-assistant', 280, 244, 'Listens to a job interview and suggests the next question.'],
+  [7, 'Tennereum', 'tennereum', 160, 132, 'A marketplace where companies lend and borrow employees.'],
+  [9, 'Manager Career 27', 'manager-career', 392, 132, 'A 3D football manager game that runs in your browser.', true],
+];
+$('team').innerHTML = team.map(([n, name, id, x, y, , gold]) => `
+  <a href="#${id}" aria-label="${name}">
+    <ellipse cx="${x + 9}" cy="${y + 27}" rx="29" ry="10" fill="#0b4a28" opacity=".55"/>
+    <g class="man"><circle class="ring" cx="${x}" cy="${y}" r="30" fill="url(#${gold ? 'y' : 'w'})"/><text class="num" x="${x}" y="${y + 10}">${n}</text></g>
+    <text class="tag" x="${x}" y="${y + 56}">${name}</text>
+  </a>`).join('');
+const men = [...$('team').children];
+let picked = -1;
+function pick(i) {
+  if (i === picked) return;
+  const [, name, id, x, y, text] = team[i], from = team[picked];
+  men.forEach((m, j) => m.classList.toggle('pick', i === j));
+  $('pname').textContent = name;
+  $('ptext').textContent = text;
+  $('plink').href = '#' + id;
+  $('ball').style.transform = `translate(${x + 36}px, ${y + 16}px)`;
+  if (from) $('pass').setAttribute('d', `M${from[3]} ${from[4]}Q${(from[3] + x) / 2 + 24} ${(from[4] + y) / 2 - 30} ${x} ${y}`);
+  picked = i;
+}
+pick(8);
+men.forEach((m, i) => { m.addEventListener('pointerenter', () => pick(i)); m.addEventListener('focus', () => pick(i)); });
+// The ball moves from the back up to the striker, and waits while someone is pointing at the section
+const order = [0, 1, 4, 6, 3, 2, 5, 7, 8];
+setInterval(() => {
+  if (!$('pitch').classList.contains('on') || document.hidden || $('squad').matches(':hover, :focus-within')) return;
+  pick(order[(order.indexOf(picked) + 1) % order.length]);
+}, 2800);
+
+// Motion switch: one button stops the video and every animation.
+// Visitors whose device asks for reduced motion start with it off.
+const video = $('goal'), toggle = $('motion');
+let still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+let heroSeen = true, restart;
+function playVideo() {
+  if (still || !heroSeen || document.hidden) video.pause();
+  else if (!video.ended) video.play().catch(() => {});
+}
+video.addEventListener('ended', () => {
+  video.classList.add('cut');
+  clearTimeout(restart);
+  restart = setTimeout(() => {
+    video.currentTime = 0;
+    video.classList.remove('cut');
+    if (!still && heroSeen && !document.hidden) video.play().catch(() => {});
+  }, 400);
+});
+new IntersectionObserver(([e]) => { heroSeen = e.isIntersecting; playVideo(); }).observe(video);
+document.addEventListener('visibilitychange', playVideo);
+
+// Copy the email address. If the browser blocks that, select it so the visitor can copy it.
+$('copy').addEventListener('click', async () => {
+  const address = document.querySelector('.addr');
+  let label = 'Copied';
+  try {
+    await navigator.clipboard.writeText(address.textContent);
+  } catch {
+    getSelection().selectAllChildren(address);
+    if (document.execCommand('copy')) getSelection().removeAllRanges();
+    else label = 'Selected, now copy';
+  }
+  $('copy').textContent = label;
+  setTimeout(() => { $('copy').textContent = 'Copy address'; }, 2500);
+});
+
+// The interview example: listen, transcribe, suggest, evaluate, then round again
+const demo = $('demo'), steps = [...demo.children], scores = demo.querySelector('.scores');
+const lines = steps.map(li => li.querySelector('[data-type]')).map(p => p && { p, text: p.textContent });
+const wait = ms => new Promise(r => setTimeout(r, ms));
+let run = 0;
+function type(line, n) {
+  const shown = document.createElement('span'), rest = document.createElement('span');
+  rest.className = 'rest';
+  shown.textContent = line.text.slice(0, n);
+  rest.textContent = line.text.slice(n);
+  line.p.replaceChildren(shown, rest);
+}
+function finishDemo() {
+  run++;
+  steps.forEach(s => s.classList.remove('now'));
+  lines.forEach(l => { if (l) l.p.textContent = l.text; });
+  scores.classList.remove('zero');
+}
+async function playDemo() {
+  const me = ++run;
+  const now = i => steps.forEach((s, j) => s.classList.toggle('now', i === j));
+  while (me === run) {
+    lines.forEach(l => l && type(l, 0));
+    scores.classList.add('zero');
+    now(0);
+    await wait(1600);
+    for (const i of [1, 2]) {
+      if (me !== run) return;
+      now(i);
+      for (let n = 1; n <= lines[i].text.length; n++) {
+        type(lines[i], n);
+        await wait(32);
+        if (me !== run) return;
+      }
+      await wait(700);
+    }
+    if (me !== run) return;
+    now(3);
+    scores.classList.remove('zero');
+    await wait(5000);
+  }
+}
+
+// Animations only run while they are on screen
+const live = new IntersectionObserver(entries => entries.forEach(({ target, isIntersecting }) => {
+  const on = isIntersecting && !still;
+  if (target === demo) {
+    if (on !== target.classList.contains('on')) on ? playDemo() : finishDemo();
+    target.classList.toggle('on', on);
+  } else if (target.closest('.figs')) {
+    if (on) { target.classList.add('on'); live.unobserve(target); }
+  } else target.classList.toggle('on', on);
+}), { threshold: .35 });
+
+function setStill(value) {
+  still = value;
+  root.classList.toggle('still', still);
+  toggle.textContent = still ? 'Play motion' : 'Pause motion';
+  playVideo();
+  live.disconnect();
+  if (still) { finishDemo(); demo.classList.remove('on'); }
+  document.querySelectorAll('.live').forEach(el => live.observe(el));
+}
+toggle.addEventListener('click', () => setStill(!still));
+setStill(still);
+
+// Othello. Same rules, weights and search as github.com/omarhoss2003/othello-ai
+const W = [100, -20, 10, 5, 5, 10, -20, 100, -20, -50, -2, -2, -2, -2, -50, -20, 10, -2, 1, 1, 1, 1, -2, 10, 5, -2, 1, 0, 0, 1, -2, 5];
+const weight = i => W[i < 32 ? i : 63 - i];
+const DIRS = [[-1, -1], [-1, 0], [-1, 1], [0, -1], [0, 1], [1, -1], [1, 0], [1, 1]];
+// Squares are 0 (empty), 1 (black, the visitor) or -1 (white, the computer)
+function flips(b, at, who) {
+  if (b[at]) return [];
+  const out = [], r0 = at >> 3, c0 = at & 7;
+  for (const [dr, dc] of DIRS) {
+    const line = [];
+    let r = r0 + dr, c = c0 + dc;
+    while (r >= 0 && r < 8 && c >= 0 && c < 8 && b[r * 8 + c] === -who) { line.push(r * 8 + c); r += dr; c += dc; }
+    if (line.length && r >= 0 && r < 8 && c >= 0 && c < 8 && b[r * 8 + c] === who) out.push(...line);
+  }
+  return out;
+}
+function moves(b, who) {
+  const out = [];
+  for (let i = 0; i < 64; i++) if (flips(b, i, who).length) out.push(i);
+  return out.sort((x, y) => weight(y) - weight(x));
+}
+function play(b, at, who) {
+  const next = b.slice();
+  for (const i of flips(b, at, who)) next[i] = who;
+  next[at] = who;
+  return next;
+}
+const nextPlayer = (b, who) => moves(b, -who).length ? -who : moves(b, who).length ? who : 0;
+function value(b, depth, alpha, beta, turn, me) {
+  if (!turn) { const m = me * b.reduce((s, x) => s + x, 0); return m + Math.sign(m) * 10000; }
+  if (!depth) return me * b.reduce((s, x, i) => s + x * weight(i), 0) + 5 * (moves(b, me).length - moves(b, -me).length);
+  let best = turn === me ? -Infinity : Infinity;
+  for (const at of moves(b, turn)) {
+    const child = play(b, at, turn), v = value(child, depth - 1, alpha, beta, nextPlayer(child, turn), me);
+    if (turn === me) { best = Math.max(best, v); alpha = Math.max(alpha, v); }
+    else { best = Math.min(best, v); beta = Math.min(beta, v); }
+    if (beta <= alpha) break;
+  }
+  return best;
+}
+function bestMove(b, who, depth) {
+  let move, best = -Infinity;
+  for (const at of moves(b, who)) {
+    const child = play(b, at, who), v = value(child, depth - 1, best, Infinity, nextPlayer(child, who), who);
+    if (move === undefined || v > best) { move = at; best = v; }
+  }
+  return move;
+}
+
+const board = $('board');
+board.innerHTML = '<button type="button"></button>'.repeat(64);
+const cells = [...board.children];
+let b, turn, game = 0;
+const fresh = () => { const n = Array(64).fill(0); n[27] = n[36] = -1; n[28] = n[35] = 1; return n; };
+
+function draw(from = -1) {
+  const open = turn === 1 ? moves(b, 1) : [];
+  cells.forEach((cell, i) => {
+    let disc = cell.firstChild;
+    if (!b[i]) disc?.remove();
+    else {
+      if (!disc) { disc = document.createElement('span'); disc.className = i === from ? 'disc new' : 'disc'; cell.append(disc); }
+      const far = from < 0 ? 0 : Math.max(Math.abs((i >> 3) - (from >> 3)), Math.abs((i & 7) - (from & 7)));
+      disc.style.setProperty('--w', far);
+      disc.classList.toggle('w', b[i] < 0);
+    }
+    cell.disabled = !open.includes(i);
+    cell.setAttribute('aria-label', `Row ${(i >> 3) + 1}, column ${(i & 7) + 1}, ${b[i] ? (b[i] > 0 ? 'black' : 'white') : open.includes(i) ? 'you can play here' : 'empty'}`);
+  });
+  $('sb').textContent = b.filter(x => x > 0).length;
+  $('sw').textContent = b.filter(x => x < 0).length;
+}
+const count = n => `${n} ${n === 1 ? 'disc' : 'discs'}`;
+function move(at) {
+  const who = turn, n = flips(b, at, who).length;
+  b = play(b, at, who);
+  turn = nextPlayer(b, who);
+  draw(at);
+  if (!turn) {
+    const sum = b.reduce((s, x) => s + x, 0);
+    $('say').textContent = sum > 0 ? 'You win. Nicely played.' : sum < 0 ? 'The computer wins this one.' : "It's a draw.";
+    return;
+  }
+  if (turn === -1) {
+    $('say').textContent = who === -1 ? 'You have no move, so the computer goes again.' : `You flipped ${count(n)}. The computer is thinking.`;
+    const id = game;
+    setTimeout(() => { if (id === game) move(bestMove(b, -1, 4)); }, 950);
+  } else $('say').textContent = who === 1 ? 'The computer has no move, so go again.' : `The computer flipped ${count(n)}. Your turn.`;
+}
+board.addEventListener('click', e => {
+  const i = cells.indexOf(e.target.closest('button'));
+  if (i >= 0 && turn === 1 && flips(b, i, 1).length) move(i);
+});
+$('again').addEventListener('click', () => { game++; b = fresh(); turn = 1; draw(); $('say').textContent = 'New game. You go first.'; });
+
+// Open part way through a game, so there is something to play with straight away
+b = fresh(); turn = 1;
+for (let i = 0; i < 14 && turn; i++) { b = play(b, bestMove(b, turn, 2), turn); turn = nextPlayer(b, turn); }
+while (turn === -1) { b = play(b, bestMove(b, turn, 2), turn); turn = nextPlayer(b, turn); }
+draw();
