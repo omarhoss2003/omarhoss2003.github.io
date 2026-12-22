@@ -249,6 +249,17 @@ for (let i = 0; i < 14 && turn; i++) { b = play(b, bestMove(b, turn, 2), turn); 
 while (turn === -1) { b = play(b, bestMove(b, turn, 2), turn); turn = nextPlayer(b, turn); }
 draw();
 
+// Manager Career photos on phones: say which photo is showing, and offer the other one
+const shots = $('shots'), atEnd = () => shots.scrollLeft > (shots.scrollWidth - shots.clientWidth) / 2;
+shots.addEventListener('scroll', () => {
+  const second = atEnd(), label = `Photo ${second ? 2 : 1} of 2`;
+  if ($('shotno').textContent === label) return;
+  $('shotno').textContent = label;
+  $('shotgo').firstChild.data = second ? 'First photo ' : 'Next photo ';
+  $('shotgo').classList.toggle('back', second);
+}, { passive: true });
+$('shotgo').addEventListener('click', () => shots.scrollTo({ left: atEnd() ? 0 : shots.scrollWidth, behavior: still ? 'instant' : 'smooth' }));
+
 // Pages: dots on the right show where you are, and each page settles in as you reach it
 const pages = [['top', 'Start'], ['squad', 'All projects'], ['manager-career', 'Manager Career 27'], ['results', 'What I improved'], ['interview-assistant', 'AI Interview Assistant'], ['othello', 'Othello AI'], ['tennereum', 'Tennereum'], ['more', 'More projects'], ['experience', 'Experience'], ['contact', 'Contact']];
 $('dots').innerHTML = pages.map(([id, name]) => `<a href="#${id}" aria-label="${name}"><span>${name}</span></a>`).join('');

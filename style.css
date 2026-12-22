@@ -227,7 +227,7 @@ footer .mail :focus-visible{outline-color:var(--blue)}
 .results .bar{background:#fff}
 .results .figs p{font-size:18px;font-weight:500}
 .list a:target{background-size:100% 100%;padding-left:20px;padding-right:20px}
-.dots{display:none}
+.dots,.turn{display:none}
 @media(max-width:860px){html{--bar:64px}}
 @media(min-width:861px) and (min-height:560px){
   html{scroll-snap-type:y mandatory}
@@ -309,6 +309,11 @@ footer .mail :focus-visible{outline-color:var(--blue)}
   .shots::-webkit-scrollbar{display:none}
   .shots figure{flex:0 0 min(88%,72svh);scroll-snap-align:start}
   figcaption{font-size:15px;margin-top:6px}
+
+  .turn{display:flex;align-items:center;justify-content:space-between;margin-top:1.6svh;font-weight:700}
+  .turn .btn{gap:10px}
+  .turn svg{width:22px;transition:transform .3s}
+  .turn .back svg{transform:scaleX(-1)}
 
   .results .figs{gap:2.4svh;margin-top:2.4svh}
   .results .figs b{font-size:clamp(28px,5svh,44px)}
