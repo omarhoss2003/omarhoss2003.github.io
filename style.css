@@ -236,9 +236,10 @@ footer .mail :focus-visible{outline-color:var(--blue)}
   h1{font-size:min(5.6vw,11.5vh,84px)}
   h2{font-size:clamp(38px,min(5vw,9vh),76px)}
   .slab{padding-block:1.5vh}.intro{padding:1.5vh 0}.intro p{margin-top:2.4vh}.intro .acts{margin-top:3.4vh}
-  .shots{margin-top:4vh;grid-template-columns:1fr 1fr}
+  .shots{margin-top:4vh;grid-template-columns:1fr 1fr;gap:clamp(32px,6vw,88px)}
+  .shots img{width:min(100%,calc(47vh*16/9))}
+  #manager-career .split{grid-template-columns:1fr 1fr}
   .shots figure+figure{margin-top:0}
-  .shots img{height:min(47vh,28vw);object-fit:cover;object-position:50% 0}
   html:not(.still) .shots figure{animation:none}
   .demo li{padding:clamp(8px,1.7vh,18px) 24px clamp(10px,2vh,20px)}
   .demo li h3{margin-bottom:clamp(2px,.8vh,8px)}
