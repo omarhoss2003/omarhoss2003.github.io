@@ -1,6 +1,30 @@
 const $ = id => document.getElementById(id);
 const root = document.documentElement;
 
+// While the page is moving, from the first touch until it settles, nothing else may start, stop or
+// redraw. Work that comes up meanwhile waits in `settled` and runs once the page has stopped.
+let moving = false, touching = false, settleTimer;
+const settled = [];
+function settle() {
+  clearTimeout(settleTimer);
+  if (touching) return;
+  settleTimer = setTimeout(() => {
+    moving = false;
+    document.querySelectorAll('.hold').forEach(el => el.classList.remove('hold'));
+    settled.forEach(job => job());
+  }, 140);
+}
+function startMoving() {
+  if (!moving) {
+    moving = true;
+    document.querySelectorAll('.live.on').forEach(el => el.classList.add('hold'));
+  }
+  settle();
+}
+addEventListener('scroll', startMoving, { capture: true, passive: true });
+addEventListener('touchstart', () => { touching = true; }, { passive: true });
+for (const end of ['touchend', 'touchcancel']) addEventListener(end, e => { touching = e.touches.length > 0; if (moving) settle(); }, { passive: true });
+
 // Small repeated shapes
 $('files').innerHTML = Array.from({ length: 60 }, (_, i) => `<i style="--i:${i}"></i>`).join('');
 $('wave').innerHTML = Array.from({ length: 48 }, (_, i) =>
@@ -42,7 +66,7 @@ men.forEach((m, i) => { m.addEventListener('pointerenter', () => pick(i)); m.add
 // The ball moves from the back up to the striker, and waits while someone is pointing at the section
 const order = [0, 1, 4, 6, 3, 2, 5, 7, 8];
 setInterval(() => {
-  if (!$('pitch').classList.contains('on') || document.hidden || $('squad').matches(':hover, :focus-within')) return;
+  if (moving || !$('pitch').classList.contains('on') || document.hidden || $('squad').matches(':hover, :focus-within')) return;
   pick(order[(order.indexOf(picked) + 1) % order.length]);
 }, 2800);
 
@@ -50,19 +74,18 @@ setInterval(() => {
 // Visitors whose device asks for reduced motion start with it off.
 const video = $('goal'), toggle = $('motion');
 let still = matchMedia('(prefers-reduced-motion: reduce)').matches;
-let heroSeen = true, restart;
+let heroSeen = true, restart, rewind = false;
 function playVideo() {
+  if (moving) return;
+  if (rewind) { rewind = false; video.currentTime = 0; video.classList.remove('cut'); }
   if (still || !heroSeen || document.hidden) video.pause();
-  else if (!video.ended) video.play().catch(() => {});
+  else if (video.paused && (!video.ended || video.currentTime === 0)) video.play().catch(() => {});
 }
+settled.push(playVideo);
 video.addEventListener('ended', () => {
   video.classList.add('cut');
   clearTimeout(restart);
-  restart = setTimeout(() => {
-    video.currentTime = 0;
-    video.classList.remove('cut');
-    if (!still && heroSeen && !document.hidden) video.play().catch(() => {});
-  }, 400);
+  restart = setTimeout(() => { rewind = true; playVideo(); }, 400);
 });
 new IntersectionObserver(([e]) => { heroSeen = e.isIntersecting; playVideo(); }).observe(video);
 document.addEventListener('visibilitychange', playVideo);
@@ -85,7 +108,9 @@ $('copy').addEventListener('click', async () => {
 // The interview example: listen, transcribe, suggest, evaluate, then round again
 const demo = $('demo'), steps = [...demo.children], scores = demo.querySelector('.scores');
 const lines = steps.map(li => li.querySelector('[data-type]')).map(p => p && { p, text: p.textContent });
-const wait = ms => new Promise(r => setTimeout(r, ms));
+const wait = async ms => {
+  do await new Promise(r => setTimeout(r, ms)); while (moving);
+};
 let run = 0;
 function type(line, n) {
   const shown = document.createElement('span'), rest = document.createElement('span');
@@ -126,15 +151,25 @@ async function playDemo() {
 }
 
 // Animations only run while they are on screen
-const live = new IntersectionObserver(entries => entries.forEach(({ target, isIntersecting }) => {
-  const on = isIntersecting && !still;
+const seen = new Map();
+function showLive() {
+  if (moving) return;
+  seen.forEach((isIntersecting, target) => setLive(target, isIntersecting && !still));
+  seen.clear();
+}
+settled.push(showLive);
+const live = new IntersectionObserver(entries => {
+  entries.forEach(({ target, isIntersecting }) => seen.set(target, isIntersecting));
+  showLive();
+}, { threshold: .35 });
+function setLive(target, on) {
   if (target === demo) {
     if (on !== target.classList.contains('on')) on ? playDemo() : finishDemo();
     target.classList.toggle('on', on);
   } else if (target.closest('.figs')) {
     if (on) { target.classList.add('on'); live.unobserve(target); }
   } else target.classList.toggle('on', on);
-}), { threshold: .35 });
+}
 
 function setStill(value) {
   still = value;
@@ -142,6 +177,7 @@ function setStill(value) {
   toggle.textContent = still ? 'Play motion' : 'Pause motion';
   playVideo();
   live.disconnect();
+  seen.clear();
   if (still) { finishDemo(); demo.classList.remove('on'); }
   document.querySelectorAll('.live').forEach(el => live.observe(el));
 }
@@ -209,10 +245,11 @@ function draw(from = -1) {
     let disc = cell.firstChild;
     if (!b[i]) disc?.remove();
     else {
+      const was = disc?.classList.contains('w');
       if (!disc) { disc = document.createElement('span'); disc.className = i === from ? 'disc new' : 'disc'; cell.append(disc); }
       const far = from < 0 ? 0 : Math.max(Math.abs((i >> 3) - (from >> 3)), Math.abs((i & 7) - (from & 7)));
       disc.style.setProperty('--w', far);
-      disc.classList.toggle('w', b[i] < 0);
+      if (disc.classList.toggle('w', b[i] < 0) !== was && was !== undefined) disc.classList.add('flip');
     }
     cell.disabled = !open.includes(i);
     cell.setAttribute('aria-label', `Row ${(i >> 3) + 1}, column ${(i & 7) + 1}, ${b[i] ? (b[i] > 0 ? 'black' : 'white') : open.includes(i) ? 'you can play here' : 'empty'}`);
@@ -237,6 +274,7 @@ function move(at) {
     setTimeout(() => { if (id === game) move(bestMove(b, -1, 4)); }, 950);
   } else $('say').textContent = who === 1 ? 'The computer has no move, so go again.' : `The computer flipped ${count(n)}. Your turn.`;
 }
+board.addEventListener('animationend', e => e.target.classList.remove('flip', 'new'));
 board.addEventListener('click', e => {
   const i = cells.indexOf(e.target.closest('button'));
   if (i >= 0 && turn === 1 && flips(b, i, 1).length) move(i);
@@ -259,6 +297,17 @@ shots.addEventListener('scroll', () => {
   $('shotgo').classList.toggle('back', second);
 }, { passive: true });
 $('shotgo').addEventListener('click', () => shots.scrollTo({ left: atEnd() ? 0 : shots.scrollWidth, behavior: still ? 'instant' : 'smooth' }));
+
+// Links inside the page glide to their section. Only then: a permanent glide would fight the snapping
+let glide;
+const endGlide = () => root.classList.remove('glide');
+document.addEventListener('click', e => {
+  if (still || !e.target.closest('a[href^="#"]')) return;
+  root.classList.add('glide');
+  clearTimeout(glide);
+  glide = setTimeout(endGlide, 2000);
+});
+settled.push(endGlide);
 
 // Pages: dots on the right show where you are, and each page settles in as you reach it
 const pages = [['top', 'Start'], ['squad', 'All projects'], ['manager-career', 'Manager Career 27'], ['results', 'What I improved'], ['interview-assistant', 'AI Interview Assistant'], ['othello', 'Othello AI'], ['tennereum', 'Tennereum'], ['more', 'More projects'], ['experience', 'Experience'], ['contact', 'Contact']];
