@@ -1,6 +1,6 @@
 :root{color-scheme:light;--blue:#1531b5;--deep:#0c1233;--sun:#ffdc1a;--ink:#0c1233;--soft:#474d6b;--pitch:#1f7a45;--cond:"Barlow Condensed","Arial Narrow",sans-serif}
 *{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;--bar:72px;scroll-padding-top:var(--bar);scroll-snap-type:y proximity}
+html{scroll-behavior:smooth;--bar:72px;scroll-padding-top:var(--bar);-webkit-text-size-adjust:100%;text-size-adjust:100%}
 body{margin:0;background:#fff;color:var(--ink);font:18px/1.55 Barlow,"Segoe UI",system-ui,sans-serif;overflow-x:clip}
 img,svg,video{display:block;max-width:100%;height:auto}
 h1,h2,h3,p,ul,ol,dl,dd,figure{margin:0;padding:0}
@@ -277,5 +277,110 @@ footer .mail :focus-visible{outline-color:var(--blue)}
   .dots span{position:absolute;right:36px;white-space:nowrap;background:var(--deep);color:#fff;font:600 17px var(--cond);padding:4px 12px;opacity:0;visibility:hidden;transition:opacity .15s}
   .dots a:hover span,.dots a:focus-visible span{opacity:1;visibility:visible}
 }
+/* phones: every section fits the screen and one swipe moves one page.
+   The body scrolls instead of the window, so Safari's address bar stays put and pages keep their size. */
+@media(max-width:860px) and (min-height:500px) and (orientation:portrait){
+  html{height:100%;overflow:hidden;--bar:64px;--page:calc(100dvh - var(--bar));--t:clamp(14px,2.4svh,17px)}
+  body{height:100dvh;overflow:hidden auto;overscroll-behavior-y:none;scroll-snap-type:y mandatory;scroll-padding-top:var(--bar);scroll-behavior:smooth;font-size:var(--t);line-height:1.42}
+  .topbar{height:var(--bar)}
+  .hero,.band{scroll-snap-stop:always;min-height:var(--page)}
+  .band,footer.band{padding:14px max(20px,5vw)}
+  .wide{display:none}
+  h2{font-size:clamp(30px,5.4svh,60px)}
+  .split{gap:2svh}
+  .split h2+p,.split p+p{margin-top:1.3svh}
+  .btn{min-height:44px;padding:6px 20px;font-size:20px}
+  .code{padding:8px 0}
+
+  .hero video{flex:1 1 0;min-height:0;aspect-ratio:auto}
+  .slab{padding:30px 20px 2.2svh}
+  .intro{padding:0}
+  .intro p{font-size:var(--t);margin-top:1.6svh}.intro .acts{margin-top:2svh}
+  h1{font-size:clamp(34px,6.2svh,68px)}
+
+  .squad .card{display:grid;grid-template-columns:1fr auto;column-gap:14px;align-items:center;margin-top:1.4svh;min-height:5.6em}
+  .squad .card h3{font-size:27px}
+  .squad .card p{grid-row:2;font-size:var(--t);margin:2px 0 0;line-height:1.3;min-height:3.9em}
+  .squad .card .btn{grid-area:1/2/3/3;white-space:nowrap}
+  .pitch svg{max-width:none;max-height:calc(100svh - var(--bar) - 32px - 12svh - 8.2em)}
+
+  .shots{display:flex;gap:12px;margin:2.4svh calc(max(20px,5vw)*-1) 0;padding:0 max(20px,5vw);width:auto;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:0 max(20px,5vw);scrollbar-width:none}
+  .band>.shots{width:auto}
+  .shots::-webkit-scrollbar{display:none}
+  .shots figure{flex:0 0 min(88%,72svh);scroll-snap-align:start}
+  figcaption{font-size:15px;margin-top:6px}
+
+  .results .figs{gap:2.4svh;margin-top:2.4svh}
+  .results .figs b{font-size:clamp(28px,5svh,44px)}
+  .results .bar,.results .files{height:3.8svh;margin:.9svh 0}
+  .results .figs p{font-size:var(--t);line-height:1.35}
+
+  .interview .code{margin-top:0;padding:5px 0}
+  .interview .split p{line-height:1.36}
+  .demo{gap:5px}
+  .demo li{display:grid;grid-template-columns:78px 1fr;gap:10px;align-items:center;padding:1.05svh 14px;min-height:6.9svh}
+  .demo li h3{font-size:18px;margin:0}
+  .demo li p{font-size:clamp(14px,2.1svh,17px);line-height:1.25}
+  .wave{height:3.6svh;gap:2px}
+  .scores div{font-size:14px}.scores div::after{height:6px;margin-top:2px}
+  .note{font-size:13px;margin-top:5px}
+
+  .othello .split>div:last-child{display:grid;grid-template-columns:auto 1fr;gap:1.1svh 18px;align-items:center}
+  .othello .split>div:last-child>*{margin:0;grid-column:1/-1}
+  .othello .split>div:last-child>.score{grid-column:1;gap:16px;font-size:14px;line-height:1.2}
+  .score b{font-size:40px}
+  .othello .split>div:last-child>#say{grid-column:2;text-align:right}
+  .othello .acts{justify-content:space-between}
+  .boardbox{margin:auto;max-width:min(600px,calc(100svh - var(--bar) - 28px - 23.5svh - 7.6em))}
+
+  .list{margin-top:1.6svh}
+  .list a{padding:1.15svh 0;gap:2px 16px}
+  .list h3{font-size:clamp(22px,3.7svh,32px)}
+  .list p{font-size:clamp(14px,2.2svh,17px);line-height:1.32}
+
+  /* experience is two pages here: the timeline, then the skills */
+  .exp{display:grid;grid-template-rows:auto 1fr var(--page);min-height:calc(var(--page)*2);padding-block:0;scroll-snap-align:none}
+  footer.band{scroll-snap-stop:always}
+  .exp>h2{padding-top:14px;scroll-snap-align:start;scroll-snap-stop:always}
+  .exp ul{margin-top:1.2svh;display:flex;flex-direction:column}
+  .exp li{padding:.8svh 0;flex:1 0 auto}
+  .exp li:last-child{border:0}
+  .exp li{display:grid;grid-template-columns:1fr auto;align-content:center;gap:0 8px}
+  .exp li>div{display:contents}
+  .exp li span{grid-area:1/2;font-size:15px;align-self:center;white-space:nowrap}
+  .exp li h3{grid-area:1/1;font-size:min(5.3vw,3.6svh,30px)}
+  .exp li p{grid-column:1/-1;font-size:clamp(14px,2.25svh,18px);line-height:1.35;margin:2px 0 0}
+  .exp dl{margin:0 calc(max(20px,5vw)*-1);padding:14px max(20px,5vw);width:auto;background:var(--sun);align-content:center;gap:4svh;scroll-snap-align:start;scroll-snap-stop:always}
+  .exp dl::before{content:"What I work with";font:800 clamp(38px,7svh,64px)/.95 var(--cond)}
+  .exp dt{font-size:32px;margin-bottom:4px}
+  .exp dd{font-size:clamp(17px,2.9svh,22px);font-weight:500}
+
+  .ways{gap:10px;margin-top:1.8svh}
+  .way{padding:1.9svh 18px;gap:18px}
+  .way h3{font-size:clamp(26px,4.4svh,40px)}
+  .way p{margin:2px 0 1svh;line-height:1.3}
+  .way.mail{position:relative;padding-block:1.9svh}
+  .addr{margin:1svh 0 1.4svh;font-size:clamp(20px,8.6cqi,60px)}
+  .way .acts{gap:8px}.way .acts .btn{padding-inline:17px}
+  .env{position:absolute;right:16px;top:-1.6svh;width:clamp(64px,11.5svh,130px)}
+  .logo{width:clamp(56px,10svh,110px)}
+
+  .dots{position:fixed;z-index:4;right:5px;top:calc(50% + 32px);transform:translateY(-50%);display:grid;gap:7px;pointer-events:none}
+  .dots a{width:7px;height:7px;border-radius:50%;background:#fff;box-shadow:0 0 0 1.5px var(--deep)}
+  .dots a[aria-current]{background:var(--deep);box-shadow:0 0 0 1.5px #fff;scale:1.25}
+  .dots span{display:none}
+}
+/* short phones such as the iPhone SE */
+@media(max-width:860px) and (min-height:500px) and (max-height:650px) and (orientation:portrait){
+  html{--bar:56px}
+  .interview .band,.interview{padding-block:8px}
+  .split h2+p,.split p+p{margin-top:5px}
+  .interview p{line-height:1.32}
+  .interview .code{margin:0;padding:3px 0}
+  .interview .split{gap:4px}
+  .demo{gap:3px}.demo li{padding:2px 12px;min-height:36px}.demo li h3{font-size:16px}.demo li p{font-size:13px;line-height:1.2}
+  .note{margin-top:2px}
+  .way p{margin-bottom:2px}
+}
 .still *,.still *::before,.still *::after{animation:none!important;transition:none!important}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media(prefers-reduced-motion:reduce){html,body{scroll-behavior:auto!important}}
