@@ -248,3 +248,41 @@ b = fresh(); turn = 1;
 for (let i = 0; i < 14 && turn; i++) { b = play(b, bestMove(b, turn, 2), turn); turn = nextPlayer(b, turn); }
 while (turn === -1) { b = play(b, bestMove(b, turn, 2), turn); turn = nextPlayer(b, turn); }
 draw();
+
+// Pages: dots on the right show where you are, and each page settles in as you reach it
+const pages = [['top', 'Start'], ['squad', 'All projects'], ['manager-career', 'Manager Career 27'], ['results', 'What I improved'], ['interview-assistant', 'AI Interview Assistant'], ['othello', 'Othello AI'], ['tennereum', 'Tennereum'], ['more', 'More projects'], ['experience', 'Experience'], ['contact', 'Contact']];
+$('dots').innerHTML = pages.map(([id, name]) => `<a href="#${id}" aria-label="${name}"><span>${name}</span></a>`).join('');
+const dots = [...$('dots').children];
+const arrive = new IntersectionObserver(entries => entries.forEach(({ target, isIntersecting }) => {
+  target.classList.toggle('here', isIntersecting);
+}), { rootMargin: '-25% 0px -25% 0px' });
+const current = new IntersectionObserver(entries => entries.forEach(({ target, isIntersecting }) => {
+  if (!isIntersecting) return;
+  const at = pages.findIndex(([id]) => id === target.id);
+  dots.forEach((dot, i) => i === at ? dot.setAttribute('aria-current', 'true') : dot.removeAttribute('aria-current'));
+}), { rootMargin: '-50% 0px -50% 0px' });
+pages.forEach(([id]) => { arrive.observe($(id)); current.observe($(id)); });
+root.classList.add('paged');
+
+// One scroll, one page: a wheel notch or trackpad swipe moves exactly one page.
+// Phones and very short windows scroll normally. So does a page taller than the window, until its edge.
+const fullPages = matchMedia('(min-width: 861px) and (min-height: 560px)');
+let turnedAt = -1e4, lastWheel = -1e4, lastSize = 0;
+addEventListener('wheel', e => {
+  if (!fullPages.matches || e.ctrlKey || e.shiftKey || Math.abs(e.deltaX) > Math.abs(e.deltaY) || !e.deltaY) return;
+  const now = performance.now(), size = Math.abs(e.deltaY) * (e.deltaMode === 1 ? 33 : e.deltaMode === 2 ? 800 : 1);
+  // After a trackpad swipe the events keep coming and fade out: only a new push counts as a new scroll
+  const newPush = now - lastWheel > 150 || size >= 100 || size > lastSize * 1.5 + 4;
+  lastWheel = now; lastSize = size;
+  if (now - turnedAt < 700 || (now - turnedAt < 1500 && !newPush)) { e.preventDefault(); return; }
+  const bar = document.querySelector('.topbar').offsetHeight, down = e.deltaY > 0;
+  const boxes = pages.map(([id]) => $(id).getBoundingClientRect());
+  let at = 0;
+  boxes.forEach((box, i) => { if (box.top <= innerHeight / 2) at = i; });
+  if (down ? boxes[at].bottom > innerHeight + 4 && boxes[at].height > innerHeight - bar + 4 : boxes[at].top < bar - 4 && boxes[at].height > innerHeight - bar + 4) return;
+  const next = pages[at + (down ? 1 : -1)];
+  e.preventDefault();
+  if (!next) return;
+  turnedAt = now;
+  $(next[0]).scrollIntoView({ behavior: still ? 'instant' : 'smooth', block: 'start' });
+}, { passive: false });
