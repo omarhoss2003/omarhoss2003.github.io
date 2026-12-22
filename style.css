@@ -25,7 +25,6 @@ button{font:inherit;color:inherit;cursor:pointer}
 .role{color:var(--soft)}.role b{color:var(--ink)}
 .acts{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center}
 .btn{display:inline-flex;align-items:center;min-height:52px;padding:8px 26px;border:0;background:var(--sun);color:var(--deep);font:700 22px var(--cond);text-decoration:none;clip-path:polygon(10px 0,100% 0,calc(100% - 10px) 100%,0 100%);transition:clip-path .2s,background .2s}
-.btn:hover{clip-path:polygon(0 0,100% 0,100% 100%,0 100%)}
 .btn.line{background:#fff}
 .btn.dark{background:var(--deep);color:#fff}
 .btn:focus-visible{clip-path:none}
@@ -40,10 +39,8 @@ button{font:inherit;color:inherit;cursor:pointer}
 .topbar a{text-decoration:none}
 .topbar .me{font-weight:800;font-size:27px;white-space:nowrap;margin-right:auto}
 .page{padding:12px 0;margin-right:18px;background:linear-gradient(var(--blue),var(--blue)) 0 calc(100% - 8px)/0 3px no-repeat;transition:background-size .25s}
-.page:hover{background-size:100% 3px}
 .sq{display:grid;place-items:center;width:48px;height:48px;color:#fff;background:var(--deep);transition:translate .2s}
 .sq.in{background:#0a66c2}
-.sq:hover{translate:0 -4px}
 .topbar .btn{min-height:48px;margin-left:4px;white-space:nowrap}
 .ico{width:26px;height:26px;fill:currentColor}
 .intro{margin:auto 0;padding:36px 0;width:86%}
@@ -62,7 +59,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .pitch svg{width:100%;max-height:clamp(440px,calc(100svh - 170px),760px)}
 #team a{cursor:pointer;outline:none}
 #team .man{transition:transform .25s;transform-box:fill-box;transform-origin:center}
-#team a.pick .man,#team a:hover .man,#team a:focus-visible .man{transform:translateY(-8px) scale(1.1)}
+#team a.pick .man,#team a:focus-visible .man{transform:translateY(-8px) scale(1.1)}
 #team .ring{stroke:transparent;stroke-width:4}
 #team a.pick .ring{stroke:var(--sun)}
 #team a:focus-visible .ring{stroke:#fff}
@@ -128,8 +125,6 @@ figcaption{font-size:16px;margin-top:10px;color:var(--soft)}
 #board button:enabled::after{content:"";width:26%;aspect-ratio:1;border-radius:50%;background:var(--sun);transition:transform .15s}
 .on #board button:enabled::after{animation:hint 1.6s ease-in-out infinite alternate}
 @keyframes hint{from{scale:.8}to{scale:1.1}}
-#board button:enabled:hover{background:#279655}
-#board button:enabled:hover::after{transform:scale(1.5)}
 #board button:focus-visible{outline:4px solid var(--sun);outline-offset:-4px;z-index:1}
 .disc{--b:radial-gradient(circle at 35% 28%,#4a5072,#0c1233 60%);--l:radial-gradient(circle at 35% 28%,#fff 40%,#cfd4e6);position:absolute;inset:9%;border-radius:50%;background:var(--b)}
 .disc.w{background:var(--l)}
@@ -163,11 +158,11 @@ figcaption{font-size:16px;margin-top:10px;color:var(--soft)}
 /* list */
 .list{margin-top:44px;border-top:3px solid var(--ink)}
 .list a{display:grid;grid-template-columns:1fr 1.6fr auto;gap:8px 32px;align-items:center;padding:24px 0;border-bottom:1px solid #c5cadf;text-decoration:none;background:linear-gradient(var(--sun),var(--sun)) 0 0/0 100% no-repeat;transition:background-size .3s cubic-bezier(.2,.8,.2,1),padding .3s cubic-bezier(.2,.8,.2,1)}
-.list a:hover,.list a:focus-visible{background-size:100% 100%;padding-left:20px;padding-right:20px}
+.list a:focus-visible{background-size:100% 100%;padding-left:20px;padding-right:20px}
 .list h3{font-size:34px}
 .list p{font-size:17px}
 .list span{font-weight:700;color:var(--blue);text-decoration:underline}
-.list a:hover span,.list a:focus-visible span{color:var(--ink)}
+.list a:focus-visible span{color:var(--ink)}
 
 .exp ul{margin-top:40px;border-top:3px solid var(--ink)}
 .exp li{display:grid;grid-template-columns:1fr 2.4fr;gap:8px 32px;padding:20px 0;border-bottom:1px solid #c5cadf}
@@ -189,13 +184,37 @@ footer.band{padding-block:clamp(48px,5vw,72px)}
 .env{flex:none;width:clamp(150px,20vw,270px)}
 .letter{transform:translateY(-14px);transition:transform .7s cubic-bezier(.2,.9,.3,1.15)}
 .live:not(.on) .letter{transform:translateY(60px)}
-.way.mail:hover .letter{transform:translateY(-30px)}
 .way.in{background:#0a66c2}
 .way.gh{background:var(--deep)}
 .logo{flex:none;width:clamp(84px,10vw,140px);fill:currentColor;transition:transform .35s cubic-bezier(.2,.8,.2,1)}
-a.way:hover .logo{transform:translateY(-6px) rotate(-5deg)}
-a.way:hover .btn{clip-path:polygon(0 0,100% 0,100% 100%,0 100%);background:var(--sun)}
 footer .mail :focus-visible{outline-color:var(--blue)}
+
+/* effects for a mouse */
+@media(hover:hover){
+  .btn:hover{clip-path:polygon(0 0,100% 0,100% 100%,0 100%)}
+  .page:hover{background-size:100% 3px}
+  .sq:hover{translate:0 -4px}
+  #team a:hover .man{transform:translateY(-8px) scale(1.1)}
+  #board button:enabled:hover{background:#279655}
+  #board button:enabled:hover::after{transform:scale(1.5)}
+  .list a:hover{background-size:100% 100%;padding-left:20px;padding-right:20px}
+  .list a:hover span{color:var(--ink)}
+  .way.mail:hover .letter{transform:translateY(-30px)}
+  a.way:hover .logo{transform:translateY(-6px) rotate(-5deg)}
+  a.way:hover .btn{clip-path:polygon(0 0,100% 0,100% 100%,0 100%);background:var(--sun)}
+}
+/* the same effects under a finger, while it presses */
+@media(hover:none){
+  a,button{-webkit-tap-highlight-color:transparent}
+  .btn:active{clip-path:polygon(0 0,100% 0,100% 100%,0 100%);scale:.96}
+  .sq:active{scale:.9}
+  .list a:active{background-size:100% 100%}
+  a.way:active .logo{transform:scale(1.1)}
+  #board button:enabled:active{background:#279655}
+  .code:active{opacity:.6}
+  .list span{background:var(--sun);color:var(--deep);text-decoration:none;font:700 17px var(--cond);padding:4px 14px;clip-path:polygon(6px 0,100% 0,calc(100% - 6px) 100%,0 100%)}
+  .list a:active span,.list a.flash span{background:var(--deep);color:#fff}
+}
 
 @media(max-width:860px){
   body{font-size:17px}
@@ -230,7 +249,7 @@ footer .mail :focus-visible{outline-color:var(--blue)}
 .results .bar,.results .files{height:clamp(40px,9vh,72px)}
 .results .bar{background:#fff}
 .results .figs p{font-size:18px;font-weight:500}
-.list a:target{background-size:100% 100%;padding-left:20px;padding-right:20px}
+.list a.flash{background-size:100% 100%;padding-left:20px;padding-right:20px}
 .dots,.turn{display:none}
 @media(max-width:860px){html{--bar:64px}}
 @media(min-width:861px) and (min-height:560px){
@@ -344,6 +363,7 @@ footer .mail :focus-visible{outline-color:var(--blue)}
 
   .list{margin-top:1.6svh}
   .list a{padding:1.15svh 0;gap:2px 16px}
+  .list a.flash{margin-inline:-12px;padding-inline:12px;transition:background-size .3s}
   .list h3{font-size:clamp(22px,3.7svh,32px)}
   .list p{font-size:clamp(14px,2.2svh,17px);line-height:1.32}
 

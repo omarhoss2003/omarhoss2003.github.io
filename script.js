@@ -62,11 +62,25 @@ function pick(i) {
   picked = i;
 }
 pick(8);
-men.forEach((m, i) => { m.addEventListener('pointerenter', () => pick(i)); m.addEventListener('focus', () => pick(i)); });
+// With a mouse, pointing at a player shows the project and a click opens it.
+// With a finger, a tap shows the project and the button opens it.
+const noHover = matchMedia('(hover: none)');
+let chosen = false;
+men.forEach((m, i) => {
+  m.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') pick(i); });
+  m.addEventListener('focus', () => pick(i));
+  m.addEventListener('click', e => {
+    if (!noHover.matches && e.pointerType !== 'touch') return;
+    e.preventDefault();
+    pick(i);
+  });
+});
+// Once someone touches this section the ball stops moving on by itself, until they leave and come back
+$('squad').addEventListener('touchstart', () => { chosen = true; }, { passive: true });
 // The ball moves from the back up to the striker, and waits while someone is pointing at the section
 const order = [0, 1, 4, 6, 3, 2, 5, 7, 8];
 setInterval(() => {
-  if (moving || !$('pitch').classList.contains('on') || document.hidden || $('squad').matches(':hover, :focus-within')) return;
+  if (moving || chosen || !$('pitch').classList.contains('on') || document.hidden || (!noHover.matches && $('squad').matches(':hover, :focus-within'))) return;
   pick(order[(order.indexOf(picked) + 1) % order.length]);
 }, 2800);
 
@@ -168,7 +182,10 @@ function setLive(target, on) {
     target.classList.toggle('on', on);
   } else if (target.closest('.figs')) {
     if (on) { target.classList.add('on'); live.unobserve(target); }
-  } else target.classList.toggle('on', on);
+  } else {
+    target.classList.toggle('on', on);
+    if (target === $('pitch') && !on) chosen = false;
+  }
 }
 
 function setStill(value) {
@@ -296,18 +313,53 @@ shots.addEventListener('scroll', () => {
   $('shotgo').firstChild.data = second ? 'First photo ' : 'Next photo ';
   $('shotgo').classList.toggle('back', second);
 }, { passive: true });
-$('shotgo').addEventListener('click', () => shots.scrollTo({ left: atEnd() ? 0 : shots.scrollWidth, behavior: still ? 'instant' : 'smooth' }));
+$('shotgo').addEventListener('click', () => slideTo(shots, 'scrollLeft', atEnd() ? 0 : shots.scrollWidth - shots.clientWidth));
 
-// Links inside the page glide to their section. Only then: a permanent glide would fight the snapping
-let glide;
+// Links inside the page glide to their section
+const phonePages = matchMedia('(max-width: 860px) and (min-height: 500px) and (orientation: portrait)');
+let glide, slide = 0;
 const endGlide = () => root.classList.remove('glide');
-document.addEventListener('click', e => {
-  if (still || !e.target.closest('a[href^="#"]')) return;
-  root.classList.add('glide');
-  clearTimeout(glide);
-  glide = setTimeout(endGlide, 2000);
-});
 settled.push(endGlide);
+// Safari can ignore or cut short its own smooth scrolling where pages snap, so on phones
+// snapping is switched off, the page is moved step by step, and snapping is switched on again.
+function slideTo(box, side, to) {
+  const from = box[side], start = performance.now(), id = ++slide, time = still ? 0 : 520;
+  box.style.scrollSnapType = 'none';
+  const stop = () => { if (id === slide) slide++; box.style.scrollSnapType = ''; removeEventListener('touchstart', stop); };
+  addEventListener('touchstart', stop, { passive: true });
+  (function step(now) {
+    if (id !== slide) { box.style.scrollSnapType = ''; return; }
+    const t = time ? Math.min(1, Math.max(0, (now - start) / time)) : 1;
+    box[side] = from + (to - from) * (1 - (1 - t) ** 3);
+    if (t < 1) requestAnimationFrame(step); else stop();
+  })(start);
+}
+// Coming from the pitch to a project in the list: light up its row for a moment
+function flash(row) {
+  if (!row?.matches('.list a')) return;
+  document.querySelectorAll('.flash').forEach(el => el.classList.remove('flash'));
+  row.classList.add('flash');
+  clearTimeout(flash.timer);
+  flash.timer = setTimeout(() => row.classList.remove('flash'), 2600);
+}
+document.addEventListener('click', e => {
+  const link = e.target.closest('a[href^="#"]:not(.skip)');
+  if (!link || e.defaultPrevented || e.ctrlKey || e.metaKey || e.shiftKey) return;
+  const hash = link.getAttribute('href'), to = $(hash.slice(1));
+  if (!to) return;
+  flash(to);
+  if (phonePages.matches) {
+    e.preventDefault();
+    history.replaceState(null, '', hash);
+    const page = to.closest('.hero, .band') || to.querySelector('.band');
+    slideTo(document.body, 'scrollTop', document.body.scrollTop + page.getBoundingClientRect().top - document.querySelector('.topbar').offsetHeight);
+  } else if (!still) {
+    root.classList.add('glide');
+    clearTimeout(glide);
+    glide = setTimeout(endGlide, 2000);
+  }
+});
+if (location.hash) flash($(location.hash.slice(1)));
 
 // Pages: dots on the right show where you are, and each page settles in as you reach it
 const pages = [['top', 'Start'], ['squad', 'All projects'], ['manager-career', 'Manager Career 27'], ['results', 'What I improved'], ['interview-assistant', 'AI Interview Assistant'], ['othello', 'Othello AI'], ['tennereum', 'Tennereum'], ['more', 'More projects'], ['experience', 'Experience'], ['contact', 'Contact']];
